@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tabla tiketa</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero compact">
+        <p class="eyebrow">Pregled za tim podrške</p>
+        <h1>Tabla tiketa</h1>
+        <p class="lead">SQLite zapisi koje je kreirao AI tok korisničke podrške.</p>
+        <div class="hero-actions">
+          <a href="/">Novi zahtev</a>
+          <a href="/api/tickets">JSON API</a>
+        </div>
+      </section>
+
+      <section class="ticket-grid">
+        {% for ticket in tickets %}
+          <article class="ticket-card">
+            <div class="ticket-card-header">
+              <span>#{{ ticket.id }}</span>
+              <span class="priority {{ ticket.priority }}">{{ ticket.priority|sr_label }}</span>
+            </div>
+            <h2><a href="/tickets/{{ ticket.id }}">{{ ticket.subject }}</a></h2>
+            <p>{{ ticket.summary }}</p>
+            <div class="chips">
+              <span>{{ ticket.category|sr_label }}</span>
+              <span>{{ ticket.sentiment|sr_label }}</span>
+              <span>{{ ticket.email_status|sr_label }}</span>
+            </div>
+          </article>
+        {% else %}
+          <article class="empty-state">
+            <h2>Još nema tiketa</h2>
+            <p>Pošaljite prvi zahtev iz forme da prikažete tok rada.</p>
+            <a class="button" href="/">Otvori formu</a>
+          </article>
+        {% endfor %}
+      </section>
+    </main>
+  </body>
+</html>

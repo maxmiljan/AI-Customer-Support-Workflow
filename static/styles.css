@@ -1,0 +1,242 @@
+:root {
+  --ink: #172019;
+  --muted: #5c6f61;
+  --paper: #fff9ed;
+  --panel: rgba(255, 255, 255, 0.78);
+  --line: rgba(23, 32, 25, 0.14);
+  --green: #244c35;
+  --mint: #c6e6ce;
+  --clay: #c85f3c;
+  --gold: #f0c35a;
+  --shadow: 0 24px 70px rgba(36, 76, 53, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(240, 195, 90, 0.42), transparent 28rem),
+    radial-gradient(circle at 85% 18%, rgba(198, 230, 206, 0.9), transparent 24rem),
+    linear-gradient(135deg, #fff9ed 0%, #edf7e8 52%, #f8ded0 100%);
+}
+
+a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.hero {
+  display: grid;
+  gap: 18px;
+  padding: 48px;
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  background: rgba(255, 249, 237, 0.72);
+  box-shadow: var(--shadow);
+}
+
+.hero.compact {
+  padding: 34px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--clay);
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 850px;
+  margin-bottom: 0;
+  font-size: clamp(2.8rem, 9vw, 6.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.08em;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.lead {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.hero-actions,
+.chips,
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-actions a,
+.chips span,
+.detail-meta span,
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.panel,
+.detail-panel,
+.empty-state {
+  margin-top: 24px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.success {
+  margin-bottom: 28px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(198, 230, 206, 0.42);
+}
+
+.support-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.support-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--green);
+  font-family: "Trebuchet MS", sans-serif;
+  font-weight: 800;
+}
+
+.support-form label:nth-child(3),
+.support-form label:nth-child(4),
+.support-form button {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  font: inherit;
+}
+
+input,
+textarea {
+  padding: 15px 16px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+button,
+.button {
+  justify-content: center;
+  padding: 16px 20px;
+  border: 0;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-family: "Trebuchet MS", sans-serif;
+  font-weight: 900;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.ticket-card {
+  min-height: 230px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow);
+}
+
+.ticket-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-family: "Trebuchet MS", sans-serif;
+  font-weight: 800;
+}
+
+.priority {
+  color: var(--green);
+}
+
+.priority.high,
+.priority.urgent {
+  color: var(--clay);
+}
+
+pre {
+  overflow: auto;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(23, 32, 25, 0.06);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100% - 20px, 1120px);
+    padding: 20px 0;
+  }
+
+  .hero,
+  .panel,
+  .detail-panel {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .support-form {
+    grid-template-columns: 1fr;
+  }
+}

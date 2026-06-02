@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiket #{{ ticket.id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero compact">
+        <p class="eyebrow">Tiket #{{ ticket.id }}</p>
+        <h1>{{ ticket.subject }}</h1>
+        <p class="lead">{{ ticket.summary }}</p>
+        <div class="hero-actions">
+          <a href="/tickets">Nazad na tablu</a>
+          <a href="/api/tickets/{{ ticket.id }}">JSON detalji</a>
+        </div>
+      </section>
+
+      <section class="detail-panel">
+        <div class="detail-meta">
+          <span>{{ ticket.category|sr_label }}</span>
+          <span>{{ ticket.priority|sr_label }}</span>
+          <span>{{ ticket.sentiment|sr_label }}</span>
+          <span>AI: {{ ticket.ai_source|sr_label }}</span>
+          <span>Email: {{ ticket.email_status|sr_label }}</span>
+        </div>
+
+        <h2>Korisnik</h2>
+        <p>{{ ticket.name }} &lt;{{ ticket.email }}&gt;</p>
+
+        <h2>Originalna poruka</h2>
+        <pre>{{ ticket.message }}</pre>
+
+        <h2>Predloženi odgovor</h2>
+        <pre>{{ ticket.suggested_reply }}</pre>
+
+        {% if ticket.ai_error %}
+          <h2>AI rezervni odgovor/greška</h2>
+          <pre>{{ ticket.ai_error }}</pre>
+        {% endif %}
+
+        {% if ticket.email_error %}
+          <h2>Email greška</h2>
+          <pre>{{ ticket.email_error }}</pre>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
